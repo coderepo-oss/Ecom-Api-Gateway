@@ -16,6 +16,7 @@ public class GatewaySecurityConfig {
                         .pathMatchers(
                                 "/users/login",
                                 "/users/signup",
+                                "/users/forgot-password",
                                 "/oauth2/**",
                                 "/login/oauth2/**",
                                 "/api/users/oauth/**"

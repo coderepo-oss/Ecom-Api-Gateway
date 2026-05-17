@@ -7,6 +7,7 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
@@ -22,8 +23,8 @@ import reactor.core.publisher.Mono;
 @Slf4j
 @Component
 public class JWTFilter implements GlobalFilter, Ordered {
-
-    private static final String SECRET_KEY = "my-super-secret-key-that-is-very-long-for-security-1234567890";
+    @Value("${jwt.secret}")
+    private String SECRET_KEY;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -33,6 +34,7 @@ public class JWTFilter implements GlobalFilter, Ordered {
 
         if (path.startsWith("/users/login") ||
                 path.startsWith("/users/signup") ||
+                path.startsWith("/users/forgot-password") ||
                 path.startsWith("/oauth2") ||
                 path.startsWith("/users/oauth")) {
             log.info("Public endpoint - skipping JWT validation");
